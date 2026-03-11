@@ -1,0 +1,130 @@
+.icons-section {
+  position: fixed;
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  bottom: 0;
+  z-index: 99;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.social-icons {
+  position: absolute;
+  left: -20px;
+  bottom: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  padding: 10px;
+}
+.social-icons span {
+  width: 50px;
+  height: 50px;
+  position: relative;
+  display: flex;
+  border-radius: 50%;
+  background: var(--cardColor);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+.social-icons span:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--accentColor);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4),
+              0 0 40px rgba(59, 130, 246, 0.1);
+  transform: translateX(5px);
+}
+.social-icons a {
+  --siLeft: 50%;
+  --siTop: 50%;
+  position: absolute;
+  left: var(--siLeft, 50%);
+  top: var(--siTop, 50%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  font-size: 23px;
+  will-change: left, top;
+  color: var(--secondaryTextColor);
+  transition: color 0.3s ease-out;
+}
+.social-icons span:hover a {
+  color: var(--accentColor);
+}
+.resume-button {
+  position: absolute;
+  z-index: 99;
+  display: flex;
+  gap: 5px;
+  bottom: 40px;
+  right: 0;
+  width: auto;
+  text-wrap: nowrap;
+  letter-spacing: 4px;
+  font-size: 15px;
+  line-height: 15px;
+  font-weight: 600;
+  color: var(--secondaryTextColor);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: left bottom;
+  transform: translateX(100%) rotateZ(-90deg);
+}
+.resume-button:hover {
+  color: var(--primaryColor);
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+div.resume-button span {
+  color: var(--primaryColor);
+  font-size: 17px;
+  margin-top: -1px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+.resume-button:hover span {
+  transform: translateY(-2px);
+}
+.check-line {
+  position: fixed;
+  top: 655px;
+  left: 0;
+  height: 1px;
+  background-color: #ffffff;
+  width: 100%;
+  z-index: 99999;
+}
+@media only screen and (min-width: 900px) {
+  .social-icons {
+    display: flex;
+    gap: 15px;
+  }
+  .social-icons span {
+    width: 55px;
+    height: 55px;
+  }
+  .social-icons a {
+    font-size: 26px;
+  }
+}
+@media only screen and (min-width: 768px) {
+  .resume-button {
+    transform: none;
+    font-size: 20px;
+    line-height: 20px;
+    padding: 12px 20px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    background: var(--cardColor);
+    backdrop-filter: blur(10px);
+  }
+  .resume-button:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--primaryColor);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+  div.resume-button span {
+    font-size: 23px;
+    margin-top: -1.5px;
+  }
+}
